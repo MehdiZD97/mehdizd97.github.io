@@ -11,7 +11,7 @@ arxiv: "2609.03147"
 code: https://github.com/LS-Wireless/ASSENT-Security-Analysis
 topics: [cell-free-isac, machine-learning, security]
 award: Best Paper Award
-featured: false   # true shows it in Home's Selected publications
+featured: true
 bibtex: |
   @inproceedings{zafari2026feasible,
     author    = {Zafari, Mehdi and Mohammadi, Iman and Swindlehurst, A. Lee},
