@@ -1,5 +1,6 @@
 # Videos (PLAN 4.4 and D8), newest first by upload date. Facts checked on
-# YouTube 2026-09-29 (CONTENT-AUDIT section 13).
+# YouTube 2026-09-29 (CONTENT-AUDIT section 13); the two 2026 talks on
+# 2026-12-16.
 #
 # description: one or two sentences (the two YouTube posts' text moved here in Stage 4)
 # host: only for videos published on someone else's channel (credited to Mehdi)
@@ -29,6 +30,18 @@ channel:
 skip: []
 
 videos:
+  - id: NFVwWlQP8Es
+    title: "Tracking Many Drones with Cell-Free ISAC Networks | CORDIS-Track, Asilomar 2026"
+    date: 2026-12-16
+    duration: PT18M43S
+    note: Conference talk
+    description: How can a cell-free ISAC network keep track of many moving drones while it serves its users? This talk presents CORDIS-Track, our Asilomar 2026 paper on tracking-aware beamforming and power allocation for distributed cell-free ISAC.
+  - id: rxm_FLC1Qi8
+    title: "Detecting Drones with 5G Signals: A Digital Twin Validated Against Real Data | IEEE MILCOM 2026"
+    date: 2026-11-23
+    duration: PT10M52S
+    note: Workshop talk on TiamiTwin
+    description: How faithful is a synthetic wireless channel? My talk at the IEEE MILCOM 2026 ISAC4CIP workshop compares a digital twin of a real 5G drone-sensing link with field measurements from the same link.
   - id: 16-DP_fDdp4
     title: "آموزش برنامه‌نویسی پایتون | جلسه ۱: تفکر ماشین، مبناهای اعداد و کار با خط فرمان"
     language: fa

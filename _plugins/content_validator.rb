@@ -20,6 +20,7 @@ require "set"
 # stops") explains them.
 module ContentValidator
   NEWS_TYPES = %w[paper award talk career video release service milestone].freeze
+  NEWS_TEXT_MAX = 120 # characters of a news item's text, links and Markdown marks aside (2026-12-16)
   TALK_KINDS = ["Lecture", "Poster", "Invited talk", "Workshop talk", "Competition talk", "Project presentation", "Demo"].freeze
   PUB_TYPES = %w[journal magazine conference dataset software].freeze
   PUB_STATUSES = %w[published accepted under-review preprint].freeze
@@ -151,6 +152,11 @@ module ContentValidator
       end
     end
 
+    # Text as read: Markdown links reduced to their words, emphasis marks dropped.
+    def plain(text)
+      text.to_s.gsub(/\[([^\]]*)\]\([^)]*\)/, '\1').gsub(/[*`]/, "").strip
+    end
+
     def short(text, size = 40)
       text = text.to_s.gsub(/[*_`]/, "").strip
       text.length > size ? "#{text[0, size]}..." : text
@@ -218,6 +224,8 @@ module ContentValidator
 
         @warnings << "#{file}, entry #{i + 1}: `url_label` without a `url`" if item["url_label"] && !item["url"]
         @warnings << "#{file}, entry #{i + 1}: still marked `proposed: true`; remove the line once it is confirmed" if item["proposed"]
+        size = plain(item["text"]).length
+        @warnings << "#{file}, entry #{i + 1} (#{item['date']}): `text` is #{size} characters; keep news to one short sentence of at most #{NEWS_TEXT_MAX} (the paper or link gives the details)" if size > NEWS_TEXT_MAX
       end
       newest_first(file, items, "date", "news items")
     end

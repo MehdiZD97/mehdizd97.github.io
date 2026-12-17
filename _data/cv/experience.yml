@@ -43,7 +43,7 @@
     - Performed over-the-air experiments using the RENEW massive MIMO testbed to evaluate distributed multi-user beamforming
     - Published four research papers and released over 200 datasets collected via the RENEW platform
   extra:
-    - "Datasets: [Distributed Multi-User MIMO Datasets](/publications/distributed-mu-mimo-datasets/) on IEEE DataPort"
+    - "Datasets: [Distributed Multi-User MIMO Datasets](/publications/distributed-mu-mimo-datasets/) on [IEEE DataPort](https://ieee-dataport.org/documents/distributed-multi-user-mimo-datasets)"
   supervisor: Dr. Rahman Doost-Mohammady
 
 - title: Research Fellow

@@ -2,8 +2,8 @@
 layout: default
 ---
 {%- comment -%}
-  One publication (PLAN 6.4): breadcrumb, title, authors, venue, date, status,
-  award, link buttons, topics (each opens the filtered list), an optional
+  One publication (PLAN 6.4): breadcrumb, title, authors, venue, date, the DOI
+  (as text, since 2026-12-16), status, award, link buttons, topics (each opens the filtered list), an optional
   zoomable figure (`figure`, `figure_alt`, `figure_caption`), the abstract,
   BibTeX with a Copy button, and a Related block gathered from the data:
   talks, awards, videos, and news that name this slug, their stories (and
@@ -54,6 +54,9 @@ layout: default
       <p class="page-meta">
         <span>{% if page.status == "under-review" %}Submitted to {% endif %}{{ page.venue }}{% if page.type == "magazine" %} (magazine){% endif %}</span>
         <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.status == "published" %}{{ page.date | date: "%Y" }}{% else %}{{ page.date | date: "%B %Y" }}{% endif %}</time>
+        {%- if page.doi %}
+        <span class="page-doi">DOI <a href="https://doi.org/{{ page.doi }}" target="_blank" rel="noopener">{{ page.doi }}{% include newtab.html %}</a></span>
+        {%- endif %}
       </p>
       {%- if status_label != "" or page.award %}
       <p class="pub-badges">

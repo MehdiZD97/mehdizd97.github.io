@@ -1,5 +1,7 @@
 # News (PLAN 4.4), newest first; the order here is the order on the site.
-# One entry per milestone. Markdown is allowed in `text`. See GUIDE.md.
+# One entry per milestone, in one short sentence that reads at a glance: at
+# most 120 characters (the build warns above that), since the site adds the
+# link after it. Markdown is allowed in `text`. See GUIDE.md.
 #   type: paper | award | talk | career | video | release | service | milestone
 #   pub: publication slug; talk: id in talks.yml; story: URL of a story;
 #   url and url_label: any other link (internal URLs start with "/");
@@ -7,34 +9,39 @@
 
 - date: 2026-10-30
   type: award
-  text: Our paper **Feasible but Not Safe**, on constraint violations and report-channel attacks in learned cell-free ISAC association, won the Best Paper Award at the ACM S3 workshop of MobiCom 2026 in Austin, Texas, where I presented it on October 30.
+  text: Our paper **Feasible but Not Safe** won the Best Paper Award at the ACM S3 workshop of MobiCom 2026.
   pub: feasible-but-not-safe
   talk: s3-2026
 
 - date: 2026-10-27
   type: talk
-  text: Presented our new paper **CORDIS-Track**, on tracking-aware coordinated resource allocation for distributed cell-free ISAC, in a lecture at the 60th Asilomar Conference on Signals, Systems, and Computers.
+  text: Presented **CORDIS-Track** in a lecture at the 60th Asilomar Conference.
+  pub: cordis-track
   talk: asilomar-2026
+  url: https://www.youtube.com/watch?v=NFVwWlQP8Es
+  url_label: Watch the talk
 
 - date: 2026-10-15
   type: talk
-  text: Presented **TiamiTwin**, our digital twin for bistatic ISAC drone sensing and a collaboration with Tiami Networks, at the ISAC4CIP workshop of IEEE MILCOM 2026 near Washington, DC.
+  text: Presented **TiamiTwin**, a collaboration with Tiami Networks, at an IEEE MILCOM 2026 workshop.
   pub: tiamitwin
   talk: milcom-2026
+  url: https://www.youtube.com/watch?v=rxm_FLC1Qi8
+  url_label: Watch the talk
 
 - date: 2026-08-04
   type: release
-  text: Released **3gpp-tr-library**, hand-verified 3GPP channel-model parameters from TR 38.901 and TR 36.777 as queryable tables, with the Python package tr3gpp on PyPI.
+  text: Released **3gpp-tr-library**, 3GPP reports as queryable tables, with the tr3gpp package on PyPI.
   pub: 3gpp-tr-library
 
 - date: 2026-07-01
   type: paper
-  text: Our paper **TiamiTwin**, a digital twin for bistatic ISAC drone sensing validated against measurements, was accepted to the ISAC4CIP workshop at IEEE MILCOM 2026.
+  text: Our paper **TiamiTwin** was accepted to an IEEE MILCOM 2026 workshop.
   pub: tiamitwin
 
 - date: 2026-07-01
   type: paper
-  text: Submitted **CORDIS**, a scalable coordinated resource allocation framework for distributed cell-free ISAC, to IEEE Transactions on Wireless Communications.
+  text: Submitted **CORDIS** to IEEE Transactions on Wireless Communications.
   pub: cordis
 
 - date: 2026-06-01
@@ -62,12 +69,12 @@
 
 - date: 2026-03-01
   type: paper
-  text: Submitted our paper on robust wildfire forecasting under partial observability to IEEE Transactions on Geoscience and Remote Sensing; the preprint is on arXiv.
+  text: Submitted our wildfire forecasting paper to IEEE Transactions on Geoscience and Remote Sensing.
   pub: wildfire-forecasting-partial-observability
 
 - date: 2026-01-01
   type: paper
-  text: Our experimental study of distributed uplink beamforming with carrier frequency offsets was published in IEEE Transactions on Vehicular Technology.
+  text: Published our study of distributed uplink beamforming in IEEE Transactions on Vehicular Technology.
   pub: distributed-uplink-beamforming-cfo
 
 - date: 2026-01-01
@@ -77,12 +84,12 @@
 
 - date: 2026-01-01
   type: paper
-  text: Our magazine article on multi-domain optimization for ISAC was published in IEEE Wireless Communications.
+  text: Published our magazine article on multi-domain optimization for ISAC in IEEE Wireless Communications.
   pub: multi-domain-optimization-isac
 
 - date: 2025-12-01
   type: release
-  text: Released the Deep-Gen-Project repository on spatiotemporal generative models for wildfire spread prediction.
+  text: Released **Deep-Gen-Project**, generative models for wildfire spread prediction.
   pub: deep-gen-wildfire-prediction
 
 - date: 2025-11-01
@@ -92,7 +99,7 @@
 
 - date: 2025-10-01
   type: talk
-  text: Gave a lecture and presented a poster in the Student Paper Contest at the 59th Asilomar Conference.
+  text: Gave a lecture and a Student Paper Contest poster at the 59th Asilomar Conference.
   talk: asilomar-2025
   story: /posts/2025/10/blog-post-5/
 
@@ -114,7 +121,7 @@
 
 - date: 2024-11-01
   type: video
-  text: Posted two short tutorial videos on YouTube, on antenna parameters and the linear array model.
+  text: Posted two short tutorials on YouTube, on antenna parameters and linear arrays.
   url: /videos/
   url_label: Watch the videos
 

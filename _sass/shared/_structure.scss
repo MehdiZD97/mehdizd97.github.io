@@ -177,6 +177,13 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .linkbtns { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
+// The dot between two links of a news item (2026-12-16).
+.news-sep { color: var(--slate); padding-inline: 0.15em; }
+
+// DOIs in a publication's page header and in the CV's citations
+// (2026-12-16): long DOIs break rather than widen a phone's page.
+.page-doi a, .pub-cite__doi { overflow-wrap: anywhere; }
+
 // Back to top (Mehdi, 2026-10-22): fixed at the bottom right, under the
 // header's layer. site.js adds .is-visible once the page's top block (hero
 // or title block) has gone under the header, or the page has scrolled past

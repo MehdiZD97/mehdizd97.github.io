@@ -36,18 +36,19 @@
 .badge--status { border: 1px dashed var(--slate); color: var(--slate); }
 
 // The CV's publications as numbered citations (2026-11-10); the title links
-// to the publication's page, which has the buttons and BibTeX.
+// to the publication's page, which has the buttons and BibTeX. The DOI at the
+// end (2026-12-16) keeps the site's usual link look.
 .pub-cites { list-style: decimal; padding-left: 2rem; }
 .pub-cites > li { padding-left: 0.25rem; }
 .pub-cites > li + li { margin-top: var(--space-4); }
 .pub-cites > li::marker { color: var(--slate); font-family: var(--font-mono); font-size: var(--text-mono); }
 .pub-cite { display: block; }
 .pub-cite strong { font-weight: 600; }
-.pub-cite a { font-weight: 500; text-decoration: none; }
+.pub-cite a:not(.pub-cite__doi) { font-weight: 500; text-decoration: none; }
 .pub-cite__award { font-weight: 500; white-space: nowrap; }
 .pub-cite__award .icon { display: inline-block; width: 1em; height: 1em; margin-right: 0.3em; vertical-align: -0.14em; color: var(--signal); }
 @media (hover: hover) and (pointer: fine) {
-  .pub-cite a:hover { color: var(--ink); text-decoration: underline; }
+  .pub-cite a:not(.pub-cite__doi):hover { color: var(--ink); text-decoration: underline; }
 }
 
 .bibtex {
@@ -67,11 +68,17 @@
 
 // News
 .news-list { list-style: none; display: grid; }
-.news { display: grid; grid-template-columns: 5.5rem 1.25rem minmax(0, 1fr); column-gap: var(--space-3); padding: var(--space-3) 0; }
-.news-date { font: 500 var(--text-mono)/1.9 var(--font-mono); color: var(--slate); }
-.news-icon { color: var(--signal); padding-top: 0.3rem; }
+// Phones: the icon, then the date over the text (the text had 226 px beside
+// a date column at 390 px; 2026-12-16). From 40rem: date, icon, text.
+.news { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: var(--space-3); padding: var(--space-3) 0; }
+.news-date { grid-column: 2; grid-row: 1; font: 500 var(--text-mono)/1.9 var(--font-mono); color: var(--slate); }
+.news-icon { grid-column: 1; grid-row: 1; color: var(--signal); padding-top: 0.3rem; }
 .news-icon .icon { width: 1.1rem; height: 1.1rem; }
-.news-text { max-width: var(--measure); }
+.news-text { grid-column: 2; grid-row: 2; max-width: var(--measure); }
+@media (min-width: 40rem) {
+  .news { grid-template-columns: 5.5rem 1.25rem minmax(0, 1fr); }
+  .news-date, .news-icon, .news-text { grid-column: auto; grid-row: 1; }
+}
 
 // Talks
 .talk { display: grid; gap: var(--space-2) var(--space-5); }

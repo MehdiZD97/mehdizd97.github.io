@@ -1,7 +1,8 @@
 {%- comment -%}
   One entry from _data/news.yml as a timeline item: date, an icon for its
   type, the text (Markdown), and links to its publication, story, other URL,
-  or (when it has none of those) its talk. Parameter: item.
+  or (when it has none of those) its talk, with a dot between two links
+  (2026-12-16). Parameter: item.
 {%- endcomment -%}
 {%- assign n = include.item -%}
 {%- case n.type -%}
@@ -14,6 +15,7 @@
   {%- when "service" %}{% assign n_icon = "message" %}{% assign n_label = "Service" -%}
   {%- else %}{% assign n_icon = "event" %}{% assign n_label = "Milestone" -%}
 {%- endcase -%}
+{%- assign n_sep = "" -%}
 {%- capture n_links -%}
   {%- if n.pub -%}
     {%- assign n_pub = site.publications | where_exp: "doc", "doc.slug == n.pub" | first -%}
@@ -23,13 +25,16 @@
         {%- when "software" %}{% assign n_pub_label = "See the software" -%}
         {%- else %}{% assign n_pub_label = "Read the paper" -%}
       {%- endcase %} <a href="{{ n_pub.url | relative_url }}">{{ n_pub_label }}</a>
+      {%- assign n_sep = ' <span class="news-sep" aria-hidden="true">·</span>' -%}
     {%- endif -%}
   {%- endif -%}
-  {%- if n.story %} <a href="{{ n.story | relative_url }}">Read the story</a>{% endif -%}
+  {%- if n.story %}{{ n_sep }} <a href="{{ n.story | relative_url }}">Read the story</a>
+    {%- assign n_sep = ' <span class="news-sep" aria-hidden="true">·</span>' -%}
+  {%- endif -%}
   {%- if n.url -%}
     {%- assign n_first = n.url | slice: 0 -%}
-    {%- if n_first == "/" %} <a href="{{ n.url | relative_url }}">{{ n.url_label | default: "Details" }}</a>
-    {%- else %} <a href="{{ n.url | escape }}" target="_blank" rel="noopener">{{ n.url_label | default: "Details" }}{% include newtab.html %}</a>
+    {%- if n_first == "/" %}{{ n_sep }} <a href="{{ n.url | relative_url }}">{{ n.url_label | default: "Details" }}</a>
+    {%- else %}{{ n_sep }} <a href="{{ n.url | escape }}" target="_blank" rel="noopener">{{ n.url_label | default: "Details" }}{% include newtab.html %}</a>
     {%- endif -%}
   {%- endif -%}
 {%- endcapture -%}

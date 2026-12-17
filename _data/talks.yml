@@ -37,6 +37,8 @@
   event: 60th Asilomar Conference on Signals, Systems, and Computers
   location: Pacific Grove, CA
   event_url: https://www.asilomarsscconf.org/
+  pub: cordis-track
+  video: NFVwWlQP8Es
 
 - id: milcom-2026
   date: 2026-10-15
@@ -46,6 +48,7 @@
   location: Rockville, MD
   event_url: https://milcom2026.ieee-milcom.org/
   pub: tiamitwin
+  video: rxm_FLC1Qi8
   note: Joint work with Tiami Networks.
 
 - id: grad-slam-2026

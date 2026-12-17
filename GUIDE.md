@@ -94,13 +94,14 @@ If the preview stops updating or shows an error in the terminal, the message usu
    ```
 
 3. Choose the `type`; it sets the icon: `paper`, `award`, `talk`, `career`, `video`, `release`, `service`, or `milestone`.
-4. Optional links (the site adds a short link after the text):
+4. Keep `text` to one short sentence that reads at a glance: what happened and where. Leave the details (what the paper is about, the full conference name, the city) to the page the link opens. The build warns when a text runs over 120 characters (links and `**` marks aside), which keeps every item within two lines on a laptop.
+5. Optional links (the site adds a short link after the text, with a dot between two links):
    - `pub: <slug>`: the publication's page ("Read the paper"). The slug is the publication's file name without `.md`.
    - `story: /posts/2026/10/my-story/`: a story ("Read the story").
-   - `url: https://...` and `url_label: Watch the video`: any other link.
+   - `url: https://...` and `url_label: Watch the talk`: any other link, such as the recording of a talk (alongside `pub`).
    - `talk: <talk id>`: used only when there is no other link; it points to the talk in the CV.
-5. Optional: `pin: true` keeps the item on Home even after newer items push it down.
-6. Save and check Home (it shows the newest 5 items) and `/news/` (it shows all of them, grouped by year). The news feed, `/news.xml` (the footer's RSS link), updates on its own, so people who follow it in a feed reader see the new item.
+6. Optional: `pin: true` keeps the item on Home even after newer items push it down.
+7. Save and check Home (it shows the newest 5 items) and `/news/` (it shows all of them, grouped by year). The news feed, `/news.xml` (the footer's RSS link), updates on its own, so people who follow it in a feed reader see the new item.
 
 ---
 
@@ -200,7 +201,7 @@ Then open the new file and answer its `TODO(mehdi)` notes (the type and status o
 Open the publication's file in `_publications/` and change only what changed:
 
 - **Accepted:** set `status: accepted`, update `venue` and `venue_short`, and set `date` to the acceptance month.
-- **Published:** set `status: published`, add the `doi`, update `venue`, `venue_short`, and `date`, and replace the `bibtex` with the publisher's. The script prints all of them without changing anything: `python3 scripts/new_publication.py --doi <the DOI> --dry-run`; copy what you need into the file.
+- **Published:** set `status: published`, add the `doi`, update `venue`, `venue_short`, and `date`, and replace the `bibtex` with the publisher's. The DOI then shows three ways: a button named after the publisher (IEEE Xplore, IEEE DataPort, ACM DL, Zenodo), the line "DOI 10.xxxx/..." under the venue on the paper's page, and "doi: ..." at the end of its citation on the CV. The script prints all of them without changing anything: `python3 scripts/new_publication.py --doi <the DOI> --dry-run`; copy what you need into the file.
 - **New link** (code, slides, video): add the field.
 - **Award:** add `award: Best Paper Award`: a badge in the lists and on the paper's page, a note after its citation on the CV, and the award in the paper's data for search engines. Add it to `_data/awards.yml` too, with `pub:` set to the paper's slug (section 9), and a news item with `type: award` if you like (section 3).
 - **Stop featuring it on Home:** set `featured: false` or delete the line.
@@ -235,7 +236,7 @@ A `bibtex` field is optional for software. If the release is archived on Zenodo,
 
 ## 7. Add a talk
 
-1. Open `_data/talks.yml`. (Drafts for your MILCOM 2026, ICC 2026, and Showcase talks are near the top, commented out: remove the `# ` at the start of their lines and fill in the blanks.)
+1. Open `_data/talks.yml`. (Drafts for your ICC 2026 and Showcase talks are near the top, commented out: remove the `# ` at the start of their lines and fill in the blanks.)
 2. Add an entry at the top of the list, newest first:
 
    ```yaml
@@ -253,6 +254,7 @@ A `bibtex` field is optional for software. If the release is archived on Zenodo,
    - `id`: unique, lowercase with hyphens (it becomes the anchor `/cv/#icc-2027`).
    - `kind`: `Lecture`, `Poster`, `Invited talk`, `Workshop talk`, `Competition talk`, `Project presentation`, or `Demo`.
    - Optional: `pub` (publication slug: shows a Paper button), `slides` (`/files/slides/<file>.pdf` or a URL), `video` (YouTube ID) and `video_start` (seconds into the video where your part starts), `story` (a story's address), `note` (one short line, for example "Best Paper Award finalist.").
+   - A recording of the talk: put its YouTube ID in the talk's `video` (a Video button on the CV) and in the paper's `video` (a player on the paper's page), add it to `_data/videos.yml` (section 8), and add `url` and `url_label: Watch the talk` to the talk's news item (section 3).
 4. Only presentations go here. A conference you attended without presenting can be a news item (`type: milestone`) and a line in `_data/cv/conferences.yml`.
 5. Home shows the newest 3 talks; the CV shows all.
 
@@ -300,7 +302,7 @@ Before every build on GitHub, and every Monday morning, `scripts/fetch_videos.py
    - `duration` (optional): `PT12M34S` means 12 minutes 34 seconds; `PT1H2M41S` means 1 hour 2 minutes 41 seconds. It shows on the thumbnail.
    - `note`: the short line under the title on the card.
    - Optional: `language: fa` for a video not in English; `host: { name: Danesh Academy, url: "https://www.youtube.com/@Daaneshacademy" }` when the video is on someone else's channel (the card says "published on ..."); `start: 3727` when your part starts later in a longer video (in seconds), with `source_title` set to that video's title.
-4. Optional: add a news item (`type: video`, `url: /videos/`).
+4. Optional: add a news item (`type: video`, `url: /videos/`). For the recording of a talk, link it from the talk's news item instead (section 7), so the same paper does not appear twice at the top of Home's news.
 5. Home shows the newest 6 videos; the Videos page shows all, under your channel's Subscribe button. A video plays right on the page when visitors click its thumbnail: nothing loads from YouTube before that click (the thumbnail comes from YouTube's image server). The title still links to YouTube.
 
 ---
